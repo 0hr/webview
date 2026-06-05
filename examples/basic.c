@@ -1,15 +1,19 @@
-#include "webview.h"
+#include "webview/webview.h"
 #include <stddef.h>
 
 #ifdef _WIN32
-#include <Windows.h>
+#include <windows.h>
 #endif
 
 #ifdef _WIN32
-int WINAPI WinMain(HINSTANCE hInt, HINSTANCE hPrevInst, LPSTR lpCmdLine,
+int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine,
                    int nCmdShow) {
+  (void)hInst;
+  (void)hPrevInst;
+  (void)lpCmdLine;
+  (void)nCmdShow;
 #else
-int main() {
+int main(void) {
 #endif
   webview_t w = webview_create(0, NULL);
   webview_set_title(w, "Basic Example");
